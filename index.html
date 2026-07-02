@@ -21,7 +21,7 @@
   --ok:#277200;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{
   margin:0;
   min-height:100vh;
@@ -62,7 +62,7 @@ body::after{
 button,input,select,textarea{font:inherit}
 a{color:inherit}
 .page{width:min(1120px,100%);margin:0 auto;padding:28px 18px 58px}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:52px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:52px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .logo{width:45px;height:45px;border-radius:8px;background:var(--green);color:#000;display:grid;place-items:center;font-weight:900;letter-spacing:-.07em;box-shadow:0 0 32px rgba(181,239,47,.25)}
 .brand-copy strong{display:block;text-transform:uppercase;letter-spacing:.1em;font-size:14px}
@@ -191,6 +191,26 @@ button:disabled{opacity:.65;cursor:wait;transform:none}
   .grid,.actions{grid-template-columns:1fr}
   .card-head{text-align:left}
   .sheet-note{text-align:left}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .telegram-btn,.ghost-btn{width:100%}
+}
+@media(max-width:480px){
+  .page{padding:16px 14px 40px}
+  .logo{width:38px;height:38px;font-size:14px}
+  .brand-copy strong{font-size:12px}
+  .brand-copy span{font-size:10px}
+  .hero{margin-bottom:20px}
+  .intro{font-size:13px}
+  .card-head{padding:22px 16px 16px}
+  .card-head h2{font-size:24px}
+  form{padding:20px 16px 26px}
+  input,select,textarea{padding:13px 12px;font-size:14px}
+  button{min-height:50px;font-size:12px}
+  .live-note{padding:14px 16px;font-size:13px}
+}
+@media(max-width:360px){
+  h1{font-size:38px}
+  .eyebrow{font-size:10px;padding:7px 12px}
 }
 </style>
 </head>
