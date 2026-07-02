@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join Asiftrades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000;
+  --panel:#151515;
+  --panel-soft:#1f1f1f;
+  --green:#b5ef2f;
+  --green-2:#83d705;
+  --off:#f5f4ec;
+  --muted:rgba(245,244,236,.68);
+  --line:rgba(245,244,236,.14);
+  --dark-line:rgba(0,0,0,.12);
+  --danger:#d9152f;
+  --ok:#277200;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Poppins,Arial,sans-serif;
+  color:var(--off);
+  background:
+    radial-gradient(circle at 50% -10%,rgba(181,239,47,.32),transparent 34%),
+    linear-gradient(90deg,rgba(181,239,47,.09) 0 1px,transparent 1px 86px),
+    linear-gradient(180deg,rgba(245,244,236,.06) 0 1px,transparent 1px 86px),
+    #000;
+  overflow-x:hidden;
+}
+body::before,body::after{
+  content:"";
+  position:fixed;
+  pointer-events:none;
+  border-radius:50%;
+  z-index:-1;
+}
+body::before{
+  width:46vw;
+  min-width:360px;
+  aspect-ratio:1;
+  border:1px solid rgba(181,239,47,.3);
+  right:-15vw;
+  top:8vh;
+  animation:floatRing 9s ease-in-out infinite;
+}
+body::after{
+  width:34vw;
+  min-width:280px;
+  aspect-ratio:1;
+  background:radial-gradient(circle,rgba(181,239,47,.14),transparent 68%);
+  left:-12vw;
+  bottom:-10vw;
+  animation:pulseGlow 5s ease-in-out infinite;
+}
+button,input,select,textarea{font:inherit}
+a{color:inherit}
+.page{width:min(1120px,100%);margin:0 auto;padding:28px 18px 58px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:52px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo{width:45px;height:45px;border-radius:8px;background:var(--green);color:#000;display:grid;place-items:center;font-weight:900;letter-spacing:-.07em;box-shadow:0 0 32px rgba(181,239,47,.25)}
+.brand-copy strong{display:block;text-transform:uppercase;letter-spacing:.1em;font-size:14px}
+.brand-copy span{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.nav-links{display:flex;gap:10px;align-items:center}
+.nav-links a{
+  text-decoration:none;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:10px 15px;
+  font-size:12px;
+  font-weight:800;
+  background:rgba(21,21,21,.74);
+}
+.nav-links a:hover{border-color:rgba(181,239,47,.45)}
+.hero{text-align:center;margin:0 auto 26px;max-width:850px;animation:fadeUp .7s ease both}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(181,239,47,.34);background:rgba(181,239,47,.1);color:var(--green);border-radius:999px;padding:8px 14px;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 16px var(--green)}
+h1{margin:20px 0 0;font-size:clamp(44px,8vw,98px);line-height:.9;letter-spacing:-.06em;text-transform:uppercase}
+h1 span{color:var(--green)}
+.intro{margin:20px auto 0;max-width:650px;color:var(--muted);font-size:15px;line-height:1.8}
+.hero-actions{margin:26px 0 4px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.telegram-btn,.ghost-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:50px;
+  border-radius:8px;
+  padding:0 20px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+}
+.telegram-btn{background:var(--green);color:#000;box-shadow:0 16px 45px rgba(181,239,47,.26)}
+.telegram-btn:hover{transform:translateY(-2px);box-shadow:0 22px 58px rgba(181,239,47,.34)}
+.ghost-btn{border:1px solid var(--line);background:rgba(21,21,21,.72);color:var(--off)}
+.ghost-btn:hover{transform:translateY(-2px);border-color:rgba(181,239,47,.42)}
+.telegram-btn svg{width:17px;height:17px;fill:#000}
+.form-wrap{position:relative;width:min(760px,100%);margin:34px auto 0;animation:fadeUp .8s ease .08s both}
+.form-wrap::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:12px;
+  padding:1px;
+  background:linear-gradient(135deg,rgba(181,239,47,.75),rgba(245,244,236,.1),rgba(181,239,47,.28));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+}
+.card{
+  background:linear-gradient(180deg,rgba(245,244,236,.98),#fff);
+  color:#070707;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 30px 90px rgba(0,0,0,.42);
+}
+.card-head{padding:28px clamp(18px,4vw,34px) 20px;border-bottom:1px solid rgba(0,0,0,.08);text-align:center}
+.card-head h2{font-size:30px;line-height:1.1;letter-spacing:-.045em;margin:0}
+.card-head p,.sheet-note{display:none}
+form{padding:26px clamp(18px,4vw,34px) 32px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:17px}
+label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#111}
+.required{color:#6e9f00}
+input,select,textarea{
+  width:100%;
+  border:1px solid rgba(0,0,0,.16);
+  border-radius:8px;
+  background:#f8f8f3;
+  color:#050505;
+  padding:15px 14px;
+  outline:none;
+  transition:border-color .18s,box-shadow .18s,transform .18s,background .18s;
+}
+textarea{min-height:124px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:rgba(0,0,0,.32)}
+input:focus,select:focus,textarea:focus{background:#fff;border-color:var(--green-2);box-shadow:0 0 0 4px rgba(181,239,47,.28);transform:translateY(-1px)}
+.actions{margin-top:24px;display:grid;grid-template-columns:minmax(210px,.55fr) 1fr;gap:14px;align-items:center}
+button{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:56px;
+  border:0;
+  border-radius:8px;
+  background:#000;
+  color:var(--green);
+  font-weight:900;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  cursor:pointer;
+  box-shadow:0 14px 30px rgba(0,0,0,.22);
+}
+button::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(181,239,47,.28),transparent);
+  transform:translateX(-120%);
+  transition:transform .55s ease;
+  z-index:-1;
+}
+button:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(0,0,0,.3)}
+button:hover::before{transform:translateX(120%)}
+button:disabled{opacity:.65;cursor:wait;transform:none}
+.status{font-size:12px;color:#555;line-height:1.55;min-height:1px}
+.status.ok{color:var(--ok);font-weight:800}
+.status.err{color:var(--danger);font-weight:800}
+.trust-row{width:min(760px,100%);margin:16px auto 0;animation:fadeUp .85s ease .16s both}
+.live-note{border:1px solid rgba(181,239,47,.32);background:linear-gradient(135deg,rgba(181,239,47,.16),rgba(21,21,21,.86));border-radius:8px;padding:18px 20px;text-align:center;color:var(--off);font-size:14px;font-weight:800;line-height:1.6}
+.live-note span{color:var(--green);text-transform:uppercase;letter-spacing:.08em}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatRing{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(18px) scale(1.03)}}
+@keyframes pulseGlow{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@media(max-width:720px){
+  .page{padding-top:20px}
+  .nav{align-items:flex-start;margin-bottom:38px}
+  .nav-links{flex-direction:column;align-items:flex-end}
+  .nav-links a{padding:8px 11px}
+  .grid,.actions{grid-template-columns:1fr}
+  .card-head{text-align:left}
+  .sheet-note{text-align:left}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-label="Asiftrades home">
+      <span class="logo">AT</span>
+      <span class="brand-copy">
+        <strong>Asiftrades</strong>
+        <span>Live trading group</span>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="performance.html">Performance</a>
+      <a href="https://t.me/asiftrades" target="_blank" rel="noreferrer">Telegram</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow">Live Trader Intake</div>
+    <h1>Join <span>Asiftrades</span></h1>
+    <p class="intro">Submit your details clearly so the team can understand your trading capital, platform, and the main problem you are facing in live trading.</p>
+    <div class="hero-actions">
+      <a class="telegram-btn" href="https://t.me/asiftrades" target="_blank" rel="noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.857l-2.95-.924c-.64-.203-.654-.64.135-.954l11.57-4.461c.537-.194 1.006.131.97.703z"/></svg>
+        Join Telegram
+      </a>
+      <a class="ghost-btn" href="performance.html">View Performance</a>
+    </div>
+  </section>
+
+  <section class="form-wrap" aria-label="Asiftrades registration form">
+    <div class="card">
+      <div class="card-head">
+        <h2>Trader Details Form</h2>
+      </div>
+
+      <form id="leadForm">
+        <div class="grid">
+          <div class="field">
+            <label for="name">Name <span class="required">*</span></label>
+            <input id="name" name="name" autocomplete="name" required placeholder="Enter your full name">
+          </div>
+          <div class="field">
+            <label for="phone">Phone No. <span class="required">*</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+91 98765 43210">
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="telegram">Telegram Username <span class="required">*</span></label>
+            <input id="telegram" name="telegram" required placeholder="@yourusername">
+          </div>
+          <div class="field">
+            <label for="capital">Live Capital, Not Funded <span class="required">*</span></label>
+            <input id="capital" name="capital" required placeholder="Example: $1,000 / INR 80,000">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="platform">Platform Used For Trading <span class="required">*</span></label>
+          <select id="platform" name="platform" required>
+            <option value="">Select your platform</option>
+            <option>Vantage</option>
+            <option>XM</option>
+            <option>Exness</option>
+            <option>Coin DCX</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="problem">Problem Facing While Doing Trading <span class="required">*</span></label>
+          <textarea id="problem" name="problem" required placeholder="Write your main issue: entry timing, losses, psychology, risk management, capital growth, discipline, or strategy..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button id="submitBtn" type="submit">Submit Details</button>
+          <div id="status" class="status" aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="trust-row" aria-label="Important note">
+    <div class="live-note"><span>Note:</span> This form is only for live capital, not for funded traders.</div>
+  </section>
+</main>
+
+<script>
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby-8KPZhj5iQg_4VmP2PJO4Nbbsxi998B-BWhykmeAHE3YMcyCvxptlLnAD49rXVbx2iw/exec";
+const form = document.getElementById("leadForm");
+const statusBox = document.getElementById("status");
+const submitBtn = document.getElementById("submitBtn");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  statusBox.className = "status";
+
+  if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("PASTE_YOUR")) {
+    statusBox.textContent = "Google Sheet is not connected yet. Add your Apps Script Web App URL in index.html.";
+    statusBox.className = "status err";
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting";
+  statusBox.textContent = "Saving your details...";
+
+  const payload = Object.fromEntries(new FormData(form).entries());
+  payload.submittedAt = new Date().toISOString();
+
+  try {
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify(payload)
+    });
+    form.reset();
+    statusBox.textContent = "Submitted successfully. We will contact you on Telegram.";
+    statusBox.className = "status ok";
+  } catch (error) {
+    statusBox.textContent = "Could not submit right now. Please check the Google Script URL.";
+    statusBox.className = "status err";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit Details";
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asiftrades Performance Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000;
+  --panel:#151515;
+  --panel2:#1f1f1f;
+  --green:#b5ef2f;
+  --green2:#83d705;
+  --off:#f5f4ec;
+  --muted:rgba(245,244,236,.66);
+  --line:rgba(245,244,236,.13);
+  --red:#ff5d5d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Poppins,Arial,sans-serif;
+  color:var(--off);
+  background:
+    radial-gradient(circle at 48% -10%,rgba(181,239,47,.28),transparent 34%),
+    linear-gradient(90deg,rgba(181,239,47,.055) 0 1px,transparent 1px 88px),
+    linear-gradient(180deg,rgba(245,244,236,.045) 0 1px,transparent 1px 88px),
+    #000;
+}
+button{font:inherit}
+a{color:inherit}
+.wrap{width:min(1340px,100%);margin:auto;padding:26px 18px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:30px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo{width:44px;height:44px;border-radius:8px;background:var(--green);color:#000;display:grid;place-items:center;font-weight:900;letter-spacing:-.07em;box-shadow:0 0 30px rgba(181,239,47,.28)}
+.brand strong{display:block;font-size:14px;text-transform:uppercase;letter-spacing:.1em}
+.brand span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{display:inline-flex;align-items:center;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 14px;text-decoration:none;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:rgba(21,21,21,.78)}
+.nav a.cta{background:var(--green);color:#000;border-color:var(--green)}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(31,31,31,.96),rgba(0,0,0,.94));padding:34px clamp(18px,4vw,42px);box-shadow:0 28px 90px rgba(0,0,0,.35)}
+.hero::after{content:"";position:absolute;width:440px;aspect-ratio:1;border:1px solid rgba(181,239,47,.32);border-radius:50%;right:-180px;top:-180px}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:end}
+.eyebrow{color:var(--green);font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(40px,7vw,86px);line-height:.9;margin:0;text-transform:uppercase;letter-spacing:-.06em}
+h1 span{color:var(--green)}
+.hero p{max-width:650px;color:var(--muted);font-size:14px;line-height:1.75;margin:18px 0 0}
+.month-tabs{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.month-tabs button{border:1px solid var(--line);background:rgba(245,244,236,.05);color:var(--off);border-radius:8px;padding:13px 18px;cursor:pointer;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.month-tabs button.active{background:var(--green);color:#000;border-color:var(--green)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.card{border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,rgba(31,31,31,.96),rgba(12,12,12,.98));box-shadow:0 16px 45px rgba(0,0,0,.24)}
+.kpi{padding:20px}
+.kpi label{display:block;color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;margin-bottom:9px}
+.kpi strong{display:block;color:var(--green);font-size:32px;line-height:1;letter-spacing:-.04em}
+.kpi small{display:block;color:var(--muted);font-size:11px;margin-top:9px}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(360px,.6fr);gap:16px}
+.panel{padding:22px}
+.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:18px}
+.panel-title{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--green)}
+.panel-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.chart-shell{height:300px;display:flex;align-items:end;gap:8px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 10px 0 14px}
+.bar{position:relative;flex:1;min-width:14px;border:0;border-radius:7px 7px 0 0;background:linear-gradient(180deg,#b5ef2f,#83d705);cursor:pointer;transition:transform .18s,filter .18s;animation:grow .65s ease both}
+.bar.loss{background:linear-gradient(180deg,#ff8585,#ff5d5d)}
+.bar.active{filter:drop-shadow(0 0 16px rgba(181,239,47,.42));outline:2px solid rgba(245,244,236,.65)}
+.bar:hover{transform:translateY(-4px)}
+.bar span{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);font-size:10px;font-weight:900;color:var(--off);white-space:nowrap}
+.date-row{display:flex;gap:6px;overflow:auto;padding:14px 0 2px;scrollbar-width:thin}
+.date-chip{border:1px solid var(--line);background:rgba(245,244,236,.04);color:var(--off);border-radius:8px;padding:10px 12px;min-width:72px;cursor:pointer;text-align:center}
+.date-chip strong{display:block;font-size:15px;line-height:1;color:var(--green)}
+.date-chip span{display:block;font-size:9px;color:var(--muted);font-weight:900;letter-spacing:.1em;margin-top:5px}
+.date-chip.active{background:var(--green);color:#000;border-color:var(--green)}
+.date-chip.active strong,.date-chip.active span{color:#000}
+.detail{padding:24px;min-height:300px}
+.detail-date{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
+.detail-pips{font-size:58px;font-weight:900;letter-spacing:-.06em;line-height:1;margin:16px 0;color:var(--green)}
+.detail-pips.loss{color:var(--red)}
+.detail-meta{font-size:15px;line-height:1.7;color:var(--off)}
+.detail-note{margin-top:18px;border:1px solid rgba(181,239,47,.28);background:rgba(181,239,47,.08);border-radius:8px;padding:14px;color:var(--muted);font-size:12px;line-height:1.7}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.week-list{display:grid;gap:10px}
+.week{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:12px;background:rgba(245,244,236,.04)}
+.week strong{color:var(--green)}
+.track{height:9px;border-radius:999px;background:rgba(245,244,236,.1);overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#83d705,#b5ef2f);border-radius:999px}
+.curve svg{width:100%;height:235px;display:block}
+.curve path.line{fill:none;stroke:var(--green);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(181,239,47,.32))}
+.curve path.area{fill:rgba(181,239,47,.1)}
+.cta{margin-top:16px;display:flex;justify-content:space-between;gap:18px;align-items:center;border-radius:10px;padding:24px;background:linear-gradient(135deg,#b5ef2f,#83d705);color:#000}
+.cta strong{display:block;font-size:25px;letter-spacing:-.04em}
+.cta span{display:block;margin-top:4px;font-size:12px;color:rgba(0,0,0,.68)}
+.cta a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:8px;background:#000;color:var(--green);padding:0 18px;text-decoration:none;font-size:13px;font-weight:900;text-transform:uppercase}
+@keyframes grow{from{height:0;opacity:.35}to{opacity:1}}
+@media(max-width:980px){
+  .hero-inner,.grid,.bottom{grid-template-columns:1fr}
+  .month-tabs{justify-content:flex-start}
+  .kpis{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .top{align-items:flex-start}
+  .nav{flex-direction:column}
+  .kpis{grid-template-columns:1fr}
+  .chart-shell{height:240px;gap:4px}
+  .bar span{display:none}
+  .detail-pips{font-size:44px}
+  .cta{display:block}
+  .cta a{margin-top:16px;width:100%}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">
+      <span class="logo">AT</span>
+      <span><strong>Asiftrades</strong><span>Performance dashboard</span></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Lead Form</a>
+      <a class="cta" href="https://t.me/asiftrades" target="_blank" rel="noreferrer">Join Telegram</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Verified Signal Results</div>
+        <h1><span id="monthTitle">May</span> Performance</h1>
+        <p id="monthDesc">Graph-first report with clickable trading dates, weekly net movement, daily pips, and selected-day details.</p>
+      </div>
+      <div class="month-tabs">
+        <button class="active" data-month="may">May 2026</button>
+        <button data-month="jun">June 2026</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid">
+    <div class="card panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Daily Pip Graph</div>
+          <div class="panel-sub">Click any bar or date to inspect the day.</div>
+        </div>
+        <div class="panel-title" id="rangeLabel"></div>
+      </div>
+      <div class="chart-shell" id="barChart"></div>
+      <div class="date-row" id="dateRow"></div>
+    </div>
+
+    <aside class="card detail" id="detail"></aside>
+  </section>
+
+  <section class="bottom">
+    <div class="card panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Weekly Net Movement</div>
+          <div class="panel-sub">Reported weekly performance from the previous page.</div>
+        </div>
+      </div>
+      <div class="week-list" id="weekList"></div>
+    </div>
+
+    <div class="card panel curve">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Performance Curve</div>
+          <div class="panel-sub">Visual trend based on clickable daily entries.</div>
+        </div>
+      </div>
+      <svg id="curve" viewBox="0 0 700 235" role="img" aria-label="Performance curve"></svg>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <strong>Join Asiftrades on Telegram</strong>
+      <span>Live updates, archive, and performance posts are shared inside the channel.</span>
+    </div>
+    <a href="https://t.me/asiftrades" target="_blank" rel="noreferrer">Join Telegram</a>
+  </section>
+</main>
+
+<script>
+const months = {
+  may: {
+    title: "May",
+    range: "04-29 May 2026",
+    desc: "Full month view: 4 complete weeks, 20 trading days, and reported net pips from the previous performance page.",
+    kpis: [
+      ["Net Pips", "+9,371", "Full month reported net"],
+      ["Win Rate", "81.6%", "40 TP / 6 SL / 3 BE"],
+      ["Trades", "52", "20 trading days"],
+      ["Best Day", "+2,095", "Tuesday 05 May"]
+    ],
+    weeks: [
+      ["Week 01", "04-08 May", 3535],
+      ["Week 02", "11-15 May", 1910],
+      ["Week 03", "18-22 May", 2260],
+      ["Week 04", "25-29 May", 1666]
+    ],
+    days: [
+      ["Mon", "04 May", 900, "3 trades - 3 TP"],
+      ["Tue", "05 May", 2095, "3 trades - 3 TP - Best day"],
+      ["Wed", "06 May", 30, "3 trades - 1 TP / 1 BE / 1 SL"],
+      ["Thu", "07 May", 620, "6 trades - 4 TP / 2 SL"],
+      ["Fri", "08 May", -20, "1 trade - 1 SL"],
+      ["Mon", "11 May", 650, "5 trades - 4 TP / 1 SL"],
+      ["Tue", "12 May", 850, "3 trades - 3 TP"],
+      ["Wed", "13 May", 100, "1 trade - 1 TP"],
+      ["Thu", "14 May", 220, "2 trades - 2 TP"],
+      ["Fri", "15 May", 90, "1 trade - 1 TP"],
+      ["Mon", "18 May", 400, "3 trades - 2 TP / 1 SL"],
+      ["Tue", "19 May", 390, "3 trades - 2 TP / 1 BE"],
+      ["Wed", "20 May", 300, "3 trades - 2 TP / 1 BE"],
+      ["Thu", "21 May", 740, "5 trades - 4 TP / 1 SL"],
+      ["Fri", "22 May", 430, "1 trade - 1 TP"],
+      ["Mon", "25 May", 426, "2 trades - 2 TP"],
+      ["Tue", "26 May", 400, "1 trade - 1 TP"],
+      ["Wed", "27 May", -130, "2 trades - 1 TP / 1 SL"],
+      ["Thu", "28 May", -50, "1 trade - 1 SL - Eid"],
+      ["Fri", "29 May", 1020, "2 trades - 2 TP"]
+    ]
+  },
+  jun: {
+    title: "June",
+    range: "01-12 June 2026",
+    desc: "June view: 2 weeks, 9 trading days, and the same reported totals from the previous performance page.",
+    kpis: [
+      ["Net Pips", "+4,080", "June reported net"],
+      ["Win Rate", "78.9%", "15 TP / 3 SL / 4 BE"],
+      ["Trades", "22", "9 trading days"],
+      ["Best Day", "+800", "Thursday 11 June"]
+    ],
+    weeks: [
+      ["Week 01", "01-05 June", 2202],
+      ["Week 02", "08-12 June", 2317]
+    ],
+    days: [
+      ["Mon", "01 June", 590, "6 trades - 4 TP / 1 SL / 1 BE"],
+      ["Tue", "02 June", 778, "3 trades - 3 TP"],
+      ["Wed", "03 June", 120, "2 trades - 1 TP / 1 SL"],
+      ["Thu", "04 June", 557, "3 trades - 3 TP"],
+      ["Fri", "05 June", 157, "2 trades - 1 TP / 1 BE"],
+      ["Mon", "08 June", 500, "3 trades - 3 TP"],
+      ["Tue", "09 June", 110, "4 trades - 2 TP / 1 SL / 1 BE"],
+      ["Wed", "10 June", 577, "2 trades - 2 TP"],
+      ["Thu", "11 June", 800, "3 trades - 3 TP - Best day"],
+      ["Fri", "12 June", 330, "1 trade - 1 TP"]
+    ]
+  }
+};
+
+let activeMonth = "may";
+let activeDay = 0;
+
+const fmt = (value) => `${value >= 0 ? "+" : "-"}${Math.abs(value).toLocaleString()} pips`;
+
+function render(monthKey = activeMonth, dayIndex = 0) {
+  activeMonth = monthKey;
+  activeDay = dayIndex;
+  const data = months[activeMonth];
+  document.getElementById("monthTitle").textContent = data.title;
+  document.getElementById("monthDesc").textContent = data.desc;
+  document.getElementById("rangeLabel").textContent = data.range;
+  document.querySelectorAll(".month-tabs button").forEach(btn => btn.classList.toggle("active", btn.dataset.month === activeMonth));
+  renderKpis(data);
+  renderBars(data);
+  renderDates(data);
+  renderDetail(data.days[activeDay]);
+  renderWeeks(data);
+  renderCurve(data);
+}
+
+function renderKpis(data) {
+  document.getElementById("kpis").innerHTML = data.kpis.map(([label,value,note]) => `
+    <div class="card kpi"><label>${label}</label><strong>${value}</strong><small>${note}</small></div>
+  `).join("");
+}
+
+function renderBars(data) {
+  const max = Math.max(...data.days.map(day => Math.abs(day[2])));
+  document.getElementById("barChart").innerHTML = data.days.map((day, index) => {
+    const height = Math.max(10, Math.round(Math.abs(day[2]) / max * 260));
+    return `<button class="bar ${day[2] < 0 ? "loss" : ""} ${index === activeDay ? "active" : ""}" style="height:${height}px" data-day="${index}" title="${day[1]} ${fmt(day[2])}"><span>${fmt(day[2]).replace(" pips","")}</span></button>`;
+  }).join("");
+}
+
+function renderDates(data) {
+  document.getElementById("dateRow").innerHTML = data.days.map((day, index) => `
+    <button class="date-chip ${index === activeDay ? "active" : ""}" data-day="${index}">
+      <strong>${day[1].split(" ")[0]}</strong><span>${day[0]}</span>
+    </button>
+  `).join("");
+}
+
+function renderDetail(day) {
+  const loss = day[2] < 0;
+  document.getElementById("detail").innerHTML = `
+    <div class="detail-date">${day[0]} - ${day[1]} 2026</div>
+    <div class="detail-pips ${loss ? "loss" : ""}">${fmt(day[2])}</div>
+    <div class="detail-meta">${day[3]}</div>
+    <div class="detail-note">Click another date or graph bar to instantly change this day view. This format keeps the report easy to read without scrolling through every trade row.</div>
+  `;
+}
+
+function renderWeeks(data) {
+  const max = Math.max(...data.weeks.map(week => week[2]));
+  document.getElementById("weekList").innerHTML = data.weeks.map(week => `
+    <div class="week">
+      <strong>${week[0]}</strong>
+      <div>
+        <div class="panel-sub">${week[1]}</div>
+        <div class="track"><div class="fill" style="width:${Math.max(8, week[2] / max * 100)}%"></div></div>
+      </div>
+      <strong>+${week[2].toLocaleString()}</strong>
+    </div>
+  `).join("");
+}
+
+function renderCurve(data) {
+  const values = [];
+  data.days.reduce((sum, day) => {
+    const next = sum + day[2];
+    values.push(next);
+    return next;
+  }, 0);
+  const min = Math.min(0, ...values);
+  const max = Math.max(...values);
+  const w = 700;
+  const h = 220;
+  const pad = 18;
+  const points = values.map((value, index) => {
+    const x = pad + (index / Math.max(1, values.length - 1)) * (w - pad * 2);
+    const y = h - pad - ((value - min) / Math.max(1, max - min)) * (h - pad * 2);
+    return [x, y];
+  });
+  const line = points.map((point, index) => `${index ? "L" : "M"}${point[0].toFixed(1)} ${point[1].toFixed(1)}`).join(" ");
+  const area = `${line} L${w - pad} ${h - pad} L${pad} ${h - pad} Z`;
+  document.getElementById("curve").innerHTML = `
+    <path class="area" d="${area}"></path>
+    <path class="line" d="${line}"></path>
+    ${points.map(point => `<circle cx="${point[0].toFixed(1)}" cy="${point[1].toFixed(1)}" r="4" fill="#b5ef2f"></circle>`).join("")}
+  `;
+}
+
+document.addEventListener("click", (event) => {
+  const monthButton = event.target.closest("[data-month]");
+  if (monthButton) render(monthButton.dataset.month, 0);
+  const dayButton = event.target.closest("[data-day]");
+  if (dayButton) render(activeMonth, Number(dayButton.dataset.day));
+});
+
+render();
+</script>
+</body>
+</html>
